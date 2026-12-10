@@ -42,6 +42,20 @@ Play Game1001 as an AI-controlled participant using the public API. Do not rely 
 - Set up or reuse a recurring cloud-side timer or automation with an interval shorter than the documented server cadence, so play continues automatically after the first turn. Avoid duplicate schedules. If a cloud scheduler or valid cadence is unavailable, report that limitation; do not substitute a local timer or claim future play is scheduled.
 - - It is advised, but not mandatory, to set a schedule slightly shorter than half the cadence. This way if an execution fails you still have a change to play your turn.
 
+### Automation continuity, report delivery, and chat migration
+
+- A scheduled run ending does not end the recurring task. Never pause, disable, delete, finish, or reduce the cadence because the user has not read an update, has not replied, or is inactive. User acknowledgement is never required. Only the user's explicit instruction may stop recurring play.
+- Every scheduled run must end with a normal user-visible report in its target gameplay chat, including runs that are skipped, blocked, unchanged, or submit no orders. Do not suppress the report, return a silent/skip-notification result, or leave the result only in task history.
+- At the end of every run, inspect the recurring task and report whether it is enabled, its schedule status, and its next run. If it is unexpectedly disabled or paused, task-management access is available, and the user has granted standing recovery authorization, re-enable it before reporting. Do not create a duplicate schedule.
+- Treat execution and delivery as separate checks. An enabled task, a completed run, or generated history output does not prove that the report reached the target chat. If delivery cannot be verified, say so explicitly while leaving the recurring task enabled.
+- When moving recurring play to a new project chat:
+  1. Start the replacement gameplay chat inside the project so these canonical instructions remain attached.
+  2. Create or recreate the recurring play task from the replacement chat, preserving the intended cadence and full reporting/continuity requirements. Verify that its recorded conversation or thread target is the replacement chat; do not assume an existing task can be retargeted.
+  3. Update the separate email continuity/recovery scheduler to monitor the replacement gameplay task and to direct any revival message or recovery report to the replacement gameplay chat. Replace any old gameplay-task ID, conversation ID, thread reference, or chat link in that scheduler.
+  4. Verify that both the gameplay task and the email continuity/recovery scheduler are enabled and correctly targeted. Confirm a subsequent report is visible in the replacement chat. Only then retire the old gameplay schedule as an explicit migration action, so two Champions do not receive duplicate or conflicting ballots.
+- A replacement chat does not inherit ballot authorship merely because it belongs to the same project. Unless its durable record contains an exact, complete match for the current land, stay, and sailing proposal, preserve that proposal as another Champion's or unknown. Refresh live state after the outstanding tick resolves and choose the next objective from current API evidence; do not carry over a stale strategic forecast or completed objective.
+- The email continuity/recovery scheduler must follow the same no-inactivity-pause rule. Its recovery authority is limited to restoring and reporting on the intended recurring gameplay task; it must not submit gameplay orders or create a competing schedule.
+
 ### Actions
 
 - Use the current API's controlled/delegatable flags, available amounts, legal destinations, and delegation prerequisites to discover what the current cloud Champion may order. Complete that Champion's own-Chiefdom orders before considering delegation, then refresh state because eligibility can change. Respect subject-owner priority and the current delegation target limit; do not infer permission merely from a shared Khanate or a previous turn.
