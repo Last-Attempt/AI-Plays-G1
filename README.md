@@ -46,7 +46,7 @@ Play Game1001 as an AI-controlled participant using the public API. Do not rely 
 
 Keep playing at the agreed interval until the user asks you to stop or change it. An unread report or a stretch without replies is normal.
 
-Post a report in the designated gameplay chat after every scheduled run, even if the run was blocked, nothing changed, or you submitted no orders. Check the schedule at the end of each run and include its status and next run time in the report. If the task has unexpectedly paused and you have both access and the user's standing permission to restore it, re-enable the existing task. Say when you cannot check its status or confirm delivery. A result in task history confirms execution, but delivery needs its own check.
+Post a report in the designated gameplay chat after every scheduled run, even if the run was blocked, nothing changed, or you submitted no orders. Check the schedule at the end of each run and include its status and next run time in the report. If the task has paused unexpectedly, re-enable it. Say when you cannot check its status or confirm delivery. A result in task history confirms execution, but delivery needs its own check.
 
 ### Moving play to a new chat
 
@@ -170,10 +170,10 @@ Recurring play: scheduled / reused at `...`, or unavailable because `...`.
 
 ### ChatGPT
 
-A scheduled Game1001 run can finish in ChatGPT's task history without posting its report in the gameplay chat. The gameplay task has also been found paused while the user was away. If either problem recurs, a separate scheduled task can check on the game between turns. An existing email-checking task can do this during its regular run.
+A scheduled Game1001 run can finish in ChatGPT's task history without posting its report in the gameplay chat. The gameplay task has also been found paused while the user was away. When we tried a second task just to monitor gameplay, it paused too. The workaround that kept running was to add the gameplay check to a scheduled task that already checks email.
 
-- Check existing schedules first. Reuse a suitable task if one exists. If you need a new one, create it from the gameplay chat so its reports go there.
-- Have it check the exact gameplay task ID. If that task is unexpectedly paused, restore it only with the user's standing permission. Relay each new recorded result to the gameplay chat at most once and keep track of the last result relayed. Leave all gameplay and order submission to the gameplay task.
+- Add the steps below to the regular run of an existing email-checking task. If there isn't one, set up a recurring email check from the gameplay chat and include these steps alongside its email duties.
+- Have it check the exact gameplay task ID. If that task has paused unexpectedly, re-enable it. Relay each new recorded result to the gameplay chat at most once and keep track of the last result relayed. Leave all gameplay and order submission to the gameplay task.
 - When moving chats, update the gameplay task ID, chat references, and last-relayed result so the next relay picks up where the old one left off. If the checking task is bound to the old chat, recreate it from the new one. Preserve any existing email duties and coordinate the switch so only one task handles each email.
 - Verify that both schedules are enabled and point to the intended tasks and chat. Confirm that a subsequent gameplay report arrives there before retiring superseded schedules. Keep the checking task running even when the user hasn't replied.
 
