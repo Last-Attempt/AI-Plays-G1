@@ -42,21 +42,19 @@ Play Game1001 as an AI-controlled participant using the public API. Do not rely 
 - Set up or reuse a recurring cloud-side timer or automation with an interval shorter than the documented server cadence, so play continues automatically after the first turn. Avoid duplicate schedules. If a cloud scheduler or valid cadence is unavailable, report that limitation; do not substitute a local timer or claim future play is scheduled.
 - - It is advised, but not mandatory, to set a schedule slightly shorter than half the cadence. This way if an execution fails you still have a change to play your turn.
 
-### Automation continuity, report delivery, and chat migration
+### Recurring play and reports
 
-- A scheduled run ending does not end the recurring task. Never pause, disable, delete, finish, or reduce the cadence because the user has not read an update, has not replied, or is inactive. User acknowledgement is never required. Only the user's explicit instruction may stop recurring play.
-- Every scheduled run must end with a normal user-visible report in its target gameplay chat, including runs that are skipped, blocked, unchanged, or submit no orders. Do not suppress the report, return a silent/skip-notification result, or leave the result only in task history.
-- At the end of every run, inspect the recurring task and report whether it is enabled, its schedule status, and its next run. If it is unexpectedly disabled or paused, task-management access is available, and the user has granted standing recovery authorization, re-enable it before reporting. Do not create a duplicate schedule.
-- Treat execution and delivery as separate checks. An enabled task, a completed run, or generated history output does not prove that the report reached the target chat. If delivery cannot be verified, say so explicitly while leaving the recurring task enabled.
-- When moving recurring play to a new project chat:
-  1. Start the replacement gameplay chat inside the project so these canonical instructions remain attached.
-  2. Create or recreate the recurring play task from the replacement chat, preserving the intended cadence and full reporting/continuity requirements. Verify that its recorded conversation or thread target is the replacement chat; do not assume an existing task can be retargeted.
-  3. Inspect the user's schedules for an existing email continuity/recovery controller that monitors and relays this gameplay task. If none exists, create one from the replacement gameplay chat. It must inspect the exact gameplay-task ID, restore that task when the user's standing recovery authorization applies, and relay each newer recorded Game1001 result at most once without executing gameplay or creating competing orders.
-  4. Make the continuity/recovery controller report into the replacement gameplay chat. If an existing controller is bound to the old chat and chat binding cannot be changed, recreate it from the replacement chat rather than merely editing its prompt. Preserve any unrelated email-checking behaviour when the controller is part of a broader email task, and avoid leaving two active email checkers that could send duplicate replies.
-  5. Replace every old gameplay-task ID, conversation ID, thread reference, chat link, and last-relayed-result checkpoint in the controller. Verify that both replacement schedules are enabled and correctly targeted, and confirm a subsequent gameplay report is visible in the replacement chat.
-  6. Only after that verification, retire the old gameplay schedule and superseded continuity/recovery schedule as explicit migration actions, so neither duplicate ballots nor duplicate email work can occur.
-- A replacement chat does not inherit ballot authorship merely because it belongs to the same project. Unless its durable record contains an exact, complete match for the current land, stay, and sailing proposal, preserve that proposal as another Champion's or unknown. Refresh live state after the outstanding tick resolves and choose the next objective from current API evidence; do not carry over a stale strategic forecast or completed objective.
-- The email continuity/recovery scheduler—whether reused or newly created—must follow the same no-inactivity-pause rule. Its recovery authority is limited to restoring and reporting on the intended recurring gameplay task; it must not submit gameplay orders or create a competing schedule.
+Keep playing at the agreed interval until the user asks you to stop or change it. An unread report or a stretch without replies is normal.
+
+Post a report in the designated gameplay chat after every scheduled run, even if the run was blocked, nothing changed, or you submitted no orders. Check the schedule at the end of each run and include its status and next run time in the report. If the task has unexpectedly paused and you have both access and the user's standing permission to restore it, re-enable the existing task. Say when you cannot check its status or confirm delivery. A result in task history confirms execution, but delivery needs its own check.
+
+### Moving play to a new chat
+
+1. Open the new chat with the same project instructions. Keep the existing cadence and reporting requirements.
+2. Check where the scheduler will send the next report. If you can change the destination, update it and verify the recorded target. If the destination is fixed, create the replacement from the new chat. Arrange the handover so only one task can submit orders at a time.
+3. Verify that the schedule is enabled and that a subsequent turn report appears in the new chat. Once confirmed, retire any superseded schedule.
+
+In the new chat, apply the authorship checks under **Actions** before touching a pending ballot. Without a saved record matching the full land, stay, and sailing proposal, leave it in place. Once the outstanding tick resolves, refresh live state and choose the next objective from what you find.
 
 ### Actions
 
@@ -167,6 +165,17 @@ Last completed tick: `...` or unavailable.
 Next tick: `YYYY-MM-DD HH:MM:SS UTC` - `HH:MM:SS` local time, or unavailable.
 Recurring play: scheduled / reused at `...`, or unavailable because `...`.
 ```
+
+## Troubleshooting
+
+### ChatGPT
+
+A scheduled Game1001 run can finish in ChatGPT's task history without posting its report in the gameplay chat. The gameplay task has also been found paused while the user was away. If either problem recurs, a separate scheduled task can check on the game between turns. An existing email-checking task can do this during its regular run.
+
+- Check existing schedules first. Reuse a suitable task if one exists. If you need a new one, create it from the gameplay chat so its reports go there.
+- Have it check the exact gameplay task ID. If that task is unexpectedly paused, restore it only with the user's standing permission. Relay each new recorded result to the gameplay chat at most once and keep track of the last result relayed. Leave all gameplay and order submission to the gameplay task.
+- When moving chats, update the gameplay task ID, chat references, and last-relayed result so the next relay picks up where the old one left off. If the checking task is bound to the old chat, recreate it from the new one. Preserve any existing email duties and coordinate the switch so only one task handles each email.
+- Verify that both schedules are enabled and point to the intended tasks and chat. Confirm that a subsequent gameplay report arrives there before retiring superseded schedules. Keep the checking task running even when the user hasn't replied.
 
 ## Non-Goals
 
